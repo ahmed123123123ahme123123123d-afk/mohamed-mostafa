@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ادم وانس للسيارات</title>
+<style>
+  body {
+    margin: 0; padding: 0;
+    font-family: Arial, sans-serif;
+    background: #f9f9f9;
+    color: #222;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+  }
+  header {
+    background: #004aad;
+    color: white;
+    padding: 10px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
+  nav {
+    display: flex;
+    justify-content: flex-start;
+    gap: 25px;
+    font-weight: bold;
+  }
+  nav a {
+    color: white;
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+  nav a:hover {
+    background: #003080;
+  }
+  /* الصفحة الرئيسية */
+  #home {
+    background: url('https://media.hatla2eestatic.com/uploads/ncarmodel/13804/big-up_cd1d414edb1c46312215a282434c857e.png') no-repeat center center/cover;
+    position: relative;
+    padding: 110px 20px 80px 20px;
+    color: white;
+    text-align: center;
+    min-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 20px;
+  }
+  #home::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.47);
+    z-index: 0;
+  }
+  #home .title {
+    position: relative;
+    z-index: 1;
+    font-size: 3.5em;
+    font-weight: 900;
+    color: #ffcccb;
+    margin: 0;
+  }
+  #home .management {
+    position: relative;
+    z-index: 1;
+    font-size: 1.5em;
+    margin-bottom: 24px;
+    color: #f7c6d3;
+  }
+  #home .btn {
+    position: relative;
+    z-index: 1;
+    font-size: 1.3em;
+    background: #0056d4;
+    color: white;
+    border: none;
+    padding: 16px 42px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    user-select: none;
+    width: fit-content;
+    margin: 0 auto;
+    text-decoration: none;
+  }
+  #home .btn:hover {
+    transform: translateX(12px);
+    background: #003a9e;
+  }
+  /* أيقونات التواصل */
+  #home .social-icons {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    font-size: 1.3em;
+    margin-top: 16px;
+  }
+  #home .social-icons a {
+    color: #cce1ff;
+    transition: transform 0.3s ease, color 0.3s ease;
+  }
+  #home .social-icons a:hover {
+    transform: translateY(-7px);
+    color: #ffffff;
+  }
+  #home .social-icons svg {
+    width: 30px;
+    height: 30px;
+    fill: currentColor;
+  }
+  /* أعمالنا */
+  #cars {
+    padding: 30px 20px;
+  }
+  #cars .title {
+    font-size: 2.4em;
+    font-weight: bold;
+    margin-bottom: 30px;
+    text-align: center;
+    color: #004aad;
+  }
+  #cars .car-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 25px;
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+  #cars .car {
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    padding: 14px;
+    text-align: center;
+    font-weight: bold;
+    color: #222;
+    transition: transform 0.3s ease;
+  }
+  #cars .car:hover {
+    transform: translateY(-10px);
+  }
+  #cars .car img {
+    width: 100%;
+    height: 160px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    object-fit: cover;
+  }
+  /* تواصل */
+  #contact {
+    padding: 25px 20px;
+    max-width: 600px;
+    margin: 0 auto 90px auto;
+  }
+  #contact .title {
+    font-size: 2.2em;
+    font-weight: bold;
+    margin-bottom: 25px;
+    text-align: center;
+    color: #004aad;
+  }
+  .contact-info {
+    background: white;
+    border-radius: 10px;
+    padding: 25px 20px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+    margin-bottom: 30px;
+  }
+  .contact-info p {
+    font-size: 1.1em;
+    margin: 12px 0;
+  }
+  .contact-info a {
+    color: #004aad;
+    text-decoration: none;
+
+transition: color 0.3s ease;
+    cursor: pointer;
+  }
+  .contact-info a:hover {
+    color: #00296b;
+    text-decoration: underline;
+  }
+  /* طرق الدفع */
+  #payment-methods {
+    max-width: 600px;
+    margin: 0 auto 60px auto;
+    background: white;
+    border-radius: 10px;
+    padding: 25px 20px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+    text-align: center;
+  }
+  #payment-methods h3 {
+    color: #004aad;
+    font-weight: bold;
+    margin-bottom: 20px;
+  }
+  .payment-option {
+    display: inline-block;
+    margin: 0 15px;
+    font-size: 1.2em;
+    color: #004aad;
+    border: 2px solid #004aad;
+    padding: 10px 25px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: background 0.3s ease, color 0.3s ease;
+    user-select: none;
+    text-decoration: none;
+  }
+  .payment-option:hover {
+    background: #004aad;
+    color: white;
+  }
+  /* footer */
+  footer {
+    background: #003580;
+    color: #cddaea;
+    text-align: center;
+    padding: 18px 10px;
+    font-size: 0.9em;
+    line-height: 1.5em;
+  }
+  /* زر الرجوع للأعلى */
+  #scrollToTop {
+    position: fixed;
+    bottom: 70px;
+    right: 20px;
+    background: #0056d4;
+    color: white;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    font-size: 24px;
+    border: none;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.3);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="#home">الرئيسية</a>
+    <a href="#cars">أعمالنا</a>
+    <a href="#contact">التواصل</a>
+  </nav>
+</header>
+
+<main>
+  <section id="home">
+    <h1 class="title">معرض سيارات ادم وانس</h1>
+    <p class="management">ادارة محمد حسنين ومصطفى درديري</p>
+    <a href="#cars" class="btn">عرض سيارتنا</a>
+    <div class="social-icons">
+      <a href="https://www.facebook.com" target="_blank" title="فيسبوك" aria-label="فيسبوك">
+        <!-- أيقونة فيسبوك -->
+        <svg viewBox="0 0 24 24" fill="currentColor" style="width:30px; height:30px;">
+          <path d="M22.675 0h-21.35c-.733 0-1.325 0.592-1.325 1.325v21.351c0 .732.592 1.325 1.325 1.325h11.495v-9.294h-3.128v-3.622h3.128v-2.672c0-3.1 1.894-4.788 4.659-4.788 1.325 0 2.466.099 2.797.143v3.24h-1.918c-1.504 0-1.796.715-1.796 1.763v2.31h3.59l-.467 3.622h-3.123v9.293h6.116c.732 0 1.324-.593 1.324-1.325v-21.35c0-.733-.592-1.325-1.325-1.325z"/>
+        </svg>
+      </a>
+      <a href="https://wa.me/0101010101010" target="_blank" title="واتساب" aria-label="واتساب">
+        <svg viewBox="0 0 24 24" fill="currentColor" style="width:30px; height:30px;">
+          <path d="M12 0C5.372 0 0 5.373 0 12c0 2.111.55 4.086 1.507 5.812L0 24l6.6-1.47A11.969 11.969 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zM8.8 17c-.908 0-1.677-.286-2.3-.752l-1.55.405.414-1.512a4.183 4.183 0 01-1.334-2.985c0-2.307 1.88-4.187 4.2-4.187 1.117 0 2.167.442 2.95 1.237a4.147 4.147 0 011.234 3.075c0 2.309-1.882 4.19-4.2 4.19zm1.195-3.638c-.074-.126-.268-.202-.587-.355-.317-.153-1.875-.93-2.165-1.036-.288-.104-.498-.147-.708.147s-.812 1.036-.994 1.245c-.18.209-.365.234-.682.079-.317-.154-1.34-.494-2.553-1.577-.945-.845-1.582-1.89-1.767-2.268-.185-.378-.02-.583.13-.735.134-.133.317-.348.475-.522.158-.173.21-.295.316-.49.105-.197.052-.37-.026-.523-.078-.154-.707-1.7-.97-2.333-.255-.613-.515-.534-.708-.543-.179-.01-.38-.01-.58-.01-.197 0-.52.074-.793.37-.27.29-1.048 1.02-1.048 2.482s1.073 2.875 1.22 3.075c.146.197 2.1 3.204 5.088 4.49.712.307 1.267.49 1.7.626.712.226 1.36.194 1.872.12.573-.085 1.756-.715 2.006-1.406.246-.693.246-1.287.172-1.406z"/>
+        </svg>
+      </a>
+      <a href="https://twitter.com" target="_blank" title="تويتر" aria-label="تويتر">
+        <svg viewBox="0 0 24 24" fill="currentColor" style="width:30px; height:30px;">
+          <path d="M23.954 4.569c-.885.388-1.83.654-2.825.775a4.932 4.932 0 002.163-2.724c-.951.564-2.005.974-3.127 1.195a4.918 4.918 0 00-8.384 4.482c-4.087-.205-7.713-2.165-10.141-5.144a4.822 4.822 0 00-.665 2.475c0 1.708.87 3.214 2.188 4.099a4.904 4.904 0 01-2.228-.616v.061a4.92 4.92 0 003.946 4.827 4.996 4.996 0
+
+
+01-2.224.085 4.936 4.936 0 004.604 3.417A9.867 9.867 0 010 20.29a13.94 13.94 0 007.548 2.212c9.142 0 14.307-7.721 14.307-14.416 0-.22-.005-.438-.015-.653a10.18 10.18 0 002.507-2.594l.002-.003z"/>
+        </svg>
+      </a>
+      <a href="https://linkedin.com" target="_blank" title="لينكد إن" aria-label="لينكد إن">
+        <svg viewBox="0 0 24 24" fill="currentColor" style="width:30px; height:30px;">
+          <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.025-3.039-1.852-3.039-1.853 0-2.135 1.445-2.135 2.938v5.669h-3.553V9.5h3.414v1.507h.047c.476-.9 1.636-1.85 3.365-1.85 3.605 0 4.27 2.373 4.27 5.454v6.84zm-15.414-13.8c-1.146 0-2.08-.93-2.08-2.075 0-1.144.933-2.074 2.08-2.074 1.146 0 2.08.93 2.08 2.074 0 1.144-.933 2.075-2.08 2.075zm1.777 13.8H3.258V9.5h3.552v11.152z"/>
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <section id="cars">
+    <h2 class="title">أعمالنا - سيارات متنوعة</h2>
+    <div class="car-list">
+      <div class="car">
+        <img src="https://autos.opensooq.com/wp-content/uploads/2023/07/%D9%85%D9%88%D8%A7%D8%B5%D9%81%D8%A7%D8%AA-%D8%B3%D9%8A%D8%A7%D8%B1%D8%A9-%D9%85%D8%B1%D8%B3%D9%8A%D8%AF%D8%B3-%D8%A5%D8%B3-%D9%83%D9%84%D8%A7%D8%B3-2024.webp" alt="مرسيدس S كلاس">
+        مرسيدس S كلاس
+      </div>
+      <div class="car">
+        <img src="https://media.elbalad.news/2024/10/large/979/6/636.jpg" alt="بي إم دبليو X5">
+        بي إم دبليو X5
+      </div>
+      <div class="car">
+        <img src="data:image/jpeg;base64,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" alt="بورش باناميرا">
+        بورش باناميرا
+      </div>
+      <div class="car">
+        <img src="data:image/jpeg;base64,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" alt="أودي A8">
+        أودي A8
+      </div>
+      <!-- الصور الأربعة الجديدة بالسيارات -->
+      <div class="car">
+        <img src="https://i0.wp.com/www.mstaml.com/imagesData/i143200496974010060.jpg" alt="فورد Mustang">
+        فورد Mustang
+      </div>
+      <div class="car">
+        <img src="https://i.pinimg.com/736x/b7/43/1f/b7431fede64c7bf7721b14ea7755d37a.jpg" alt="جيب رانجلر">
+        جيب رانجلر
+      </div>
+      <div class="car">
+        <img src="https://toyota.com.eg/storage/2733/conversions/image-(23)-optimized.png" alt="تويوتا كامري">
+        تويوتا كامري
+      </div>
+      <div class="car">
+        <img src="https://images.prismic.io/usatrt/57518252-5419-4576-aeb0-e994acdaefa6_large_width.jpg?auto=compress,format" alt="تسلا Model S">
+        تسلا Model S
+      </div>
+    </div>
+  </section>
+
+  <section id="payment-methods">
+    <h3>طرق الدفع</h3>
+    <a href="https://instapay.com/pay?phone=0101010101010" target="_blank" class="payment-option">إنستاباي</a>
+    <a href="tel:0101010101010" class="payment-option">كاش</a>
+  </section>
+
+  <section id="contact">
+    <h2 class="title">التواصل معانا</h2>
+    <div class="contact-info">
+      <p>الإيميل: <a href="mailto:gshsihs@hdigd.com">gshsihs@hdigd.com</a></p>
+      <p>الهاتف: <a href="tel:010100000054684">010100000054684</a></p>
+    </div>
+    <div class="social-icons" style="justify-content: center; font-size: 1.6em; gap: 20px;">
+      <a href="https://www.facebook.com" target="_blank" title="فيسبوك" aria-label="فيسبوك">
+        <svg viewBox="0 0 24 24" fill="#3b5998" style="width:30px; height:30px;">
+          <path d="M22.675 0h-21.35c-.733 0-1.325 0.592-1.325 1.325v21.351c0 .732.592 1.325 1.325 1.325h11.495v-9.294h-3.128v-3.622h3.128v-2.672c0-3.1 1.894-4.788 4.659-4.788 1.325 0 2.466.099 2.797.143v3.24h-1.918c-1.504 0-1.796.715-1.796 1.763v2.31h3.59l-.467 3.622h-3.123v9.293h6.116c.732 0 1.324-.593 1.324-1.325v-21.35c0-.733-.592-1.325-1.325-1.325z"/>
+        </svg>
+      </a>
+      <a href="https://wa.me/0101010101010" target="_blank" title="واتساب" aria-label="واتساب">
+        <svg viewBox="0 0 24 24" fill="#25D366" style="width:30px; height:30px;">
+          <path d="M12 0C5.372 0 0 5.373 0 12c0 2.111.55 4.086 1.507 5.812L0 24l6.6-1.47A11.969 11.969 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zM8.8 17c-.908 0-1.677-.286-2.3-.752l-1.55.405.414-1.512a4.183 4.183 0 01-1.334-2.985c0-2.307 1.88-4.187 4.2-4.187 1.117 0 2.167.442 2.95 1.237a4.147 4.147 0 011.234 3.075c0 2.309-1.882 4.19-4.2
+
+4.19zm1.195-3.638c-.074-.126-.268-.202-.587-.355-.317-.153-1.875-.93-2.165-1.036-.288-.104-.498-.147-.708.147s-.812 1.036-.994 1.245c-.18.209-.365.234-.682.079-.317-.154-1.34-.494-2.553-1.577-.945-.845-1.582-1.89-1.767-2.268-.185-.378-.02-.583.13-.735.134-.133.317-.348.475-.522.158-.173.21-.295.316-.49.105-.197.052-.37-.026-.523-.078-.154-.707-1.7-.97-2.333-.255-.613-.515-.534-.708-.543-.179-.01-.38-.01-.58-.01-.197 0-.52.074-.793.37-.27.29-1.048 1.02-1.048 2.482s1.073 2.875 1.22 3.075c.146.197 2.1 3.204 5.088 4.49.712.307 1.267.49 1.7.626.712.226 1.36.194 1.872.12.573-.085 1.756-.715 2.006-1.406.246-.693.246-1.287.172-1.406z"/>
+        </svg>
+      </a>
+      <a href="https://twitter.com" target="_blank" title="تويتر" aria-label="تويتر">
+        <svg viewBox="0 0 24 24" fill="#1DA1F2" style="width:30px; height:30px;">
+          <path d="M23.954 4.569c-.885.388-1.83.654-2.825.775a4.932 4.932 0 002.163-2.724c-.951.564-2.005.974-3.127 1.195a4.918 4.918 0 00-8.384 4.482c-4.087-.205-7.713-2.165-10.141-5.144a4.822 4.822 0 00-.665 2.475c0 1.708.87 3.214 2.188 4.099a4.904 4.904 0 01-2.228-.616v.061a4.92 4.92 0 003.946 4.827 4.996 4.996 0 01-2.224.085 4.936 4.936 0 004.604 3.417A9.867 9.867 0 010 20.29a13.94 13.94 0 007.548 2.212c9.142 0 14.307-7.721 14.307-14.416 0-.22-.005-.438-.015-.653a10.18 10.18 0 002.507-2.594l.002-.003z"/>
+        </svg>
+      </a>
+      <a href="https://linkedin.com" target="_blank" title="لينكد إن" aria-label="لينكد إن">
+        <svg viewBox="0 0 24 24" fill="#0077B5" style="width:30px; height:30px;">
+          <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.025-3.039-1.852-3.039-1.853 0-2.135 1.445-2.135 2.938v5.669h-3.553V9.5h3.414v1.507h.047c.476-.9 1.636-1.85 3.365-1.85 3.605 0 4.27 2.373 4.27 5.454v6.84zm-15.414-13.8c-1.146 0-2.08-.93-2.08-2.075 0-1.144.933-2.074 2.08-2.074 1.146 0 2.08.93 2.08 2.074 0 1.144-.933 2.075-2.08 2.075zm1.777 13.8H3.258V9.5h3.552v11.152z"/>
+        </svg>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  معرض ادم وانس للسيارات - جميع الحقوق محفوظة
+</footer>
+
+<button id="scrollToTop" title="العودة للأعلى">&#8679;</button>
+
+<script>
+  const scrollToTopBtn = document.getElementById('scrollToTop');
+  window.addEventListener('scroll', () => {
+    if (window.pageYOffset > 150) {
+      scrollToTopBtn.style.display = 'flex';
+    } else {
+      scrollToTopBtn.style.display = 'none';
+    }
+  });
+  scrollToTopBtn.addEventListener('click', () => {
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  });
+</script>
+
+</body>
+</html>
